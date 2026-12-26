@@ -65,12 +65,21 @@ form {
 form.invalid {
     border: 2px solid var(--Red-500);
 }
+form.invalid:focus-within {
+    outline-color: var(--Red-500);
+}
+form:focus-within {
+    outline: 2px solid hsl(0, 36%, 55%);
+}
 #email-input {
     min-width: 0;
     border: none;
     flex: 1;
     background: transparent;
     font: inherit;
+}
+#email-input:focus {
+    outline: none;
 }
 #error-icon {
     align-self: center;
@@ -98,6 +107,16 @@ button:focus-visible {
     color: var(--Red-500);
     font-size: 0.875rem;
     margin: 0.5rem 2rem 2rem;
+}
+.error-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    align-self: center;
+    flex-shrink: 0;
+    margin-inline-end: 1rem;
+}
+[hidden] {
+    display: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
     button {
