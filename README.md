@@ -2,7 +2,7 @@
 
 A Frontend Mentor challenge: a responsive "coming soon" page with email validation.
 
-**Live demo:** https://USERNAME.github.io/base-apparel/
+**Live demo:** https://ammar10madrid-hub.github.io/base-apparel/
 
 ## Features
 
