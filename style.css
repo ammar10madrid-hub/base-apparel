@@ -2,9 +2,9 @@
 :root {
     --Pink-400: hsl(0, 36%, 70%);
     --Red-500: hsl(0, 93%, 68%);
-    --Gray-900: hsl(0, 6%, 24%);
-    --Linear: 135deg, from hsl(0, 0%, 100%), to hsl(0, 100%, 98%);
-    --Linear: 135deg, from hsl(0, 80%, 86%), to hsl(0, 74%, 74%);
+    --Gray-900: hsla(0, 6%, 24%);
+    --Linear1: linear-gradient(135deg, hsl(0, 0%, 100%),  hsl(0, 100%, 98%));
+    --Linear2: linear-gradient(135deg, hsl(0, 80%, 86%), hsl(0, 74%, 74%));
 }
 * {
     margin: 0;
@@ -14,6 +14,7 @@
 body {
     font-family: "Josefin Sans", sans-serif;
     min-height: 100vh;
+    background: var(--Linear1);
 
 }
 .card {
@@ -21,6 +22,7 @@ body {
     flex-direction: column;
 }
 .logo {
+    width: 7rem;
     order: -2;
     align-self: flex-start;
     margin-block: 1.5rem;
@@ -36,10 +38,11 @@ body {
 h1 {
     margin-block: 2.5rem 2rem;
     text-align: center;
-    font-size: 6rem;
-    font-weight: 400;
+    font-size: 2.5rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 0.25em;
+    color: var(--Gray-900);
 }
 h1 span {
     color: var(--Pink-400);
@@ -50,4 +53,95 @@ h1 span {
     text-align: center;
     margin-inline:3rem;
     margin-block-end: 2rem;
+    line-height: 1.7;
+}
+form {
+    border: 1px solid var(--Pink-400);
+    margin-inline: 2rem;
+    border-radius: 50px;
+    display: flex;
+    padding-inline-start: 2rem;
+}
+form.invalid {
+    border: 2px solid var(--Red-500);
+}
+#email-input {
+    min-width: 0;
+    border: none;
+    flex: 1;
+    background: transparent;
+    font: inherit;
+}
+#error-icon {
+    align-self: center;
+    margin-inline-end: 0.5rem;
+}
+button {
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    background: var(--Linear2);
+    transition: opacity 0.3s, box-shadow 0.3s;
+    margin-block: -1px;
+    margin-inline: -1px;
+}
+button:hover {
+    opacity: 0.6;
+    box-shadow: 0 0.75rem 1.5rem hsl(0, 80%, 80%);
+}
+button:focus-visible {
+    outline: 2px solid var(--Gray-900);
+    outline-offset: 2px;
+}
+#error {
+    color: var(--Red-500);
+    font-size: 0.875rem;
+    margin: 0.5rem 2rem 2rem;
+}
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+}
+@media(min-width: 64em) {
+    .card {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        grid-template-rows: auto 1fr;
+        min-height: 100vh;
+    }
+    .logo {
+        grid-area: 1 / 1;
+        justify-self: start;
+        margin: 3rem 6rem;
+        width: 10rem;
+    }
+    .content {
+        grid-area: 2 / 1;
+        align-self: center;
+        padding-inline: 4rem;
+    }
+    .hero {
+        grid-area: 1 / 2 / 3 / 3;
+    }
+    .hero img {
+        height: 100%;
+        object-fit: cover;
+    }
+    h1 {
+        font-size: 4rem;
+        text-align: start;
+        margin-inline: 2rem;
+    }
+    .content p {
+        text-align: start;
+        margin-inline: 2rem;
+    }
+    form {
+        max-width: 28rem;
+    }
+    #error {
+        padding-inline-start: 1.5rem;
+    }
 }
